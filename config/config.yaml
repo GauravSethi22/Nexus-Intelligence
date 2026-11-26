@@ -1,0 +1,43 @@
+# AI Query System Configuration
+
+# Redis
+redis_host: "localhost"
+redis_port: 6379
+redis_db: 0
+
+# PostgreSQL — update these to match your setup
+db_host: "localhost"
+db_port: 5432
+db_name: "postgres"
+db_user: "ai_readonly"
+db_password: ""
+admin_db_user: ""
+admin_db_password: ""
+
+# ChromaDB
+chroma_persist_dir: "./data/chroma_db"
+
+# Layer configs
+semantic_cache:
+  ttl_seconds: 3600
+  similarity_threshold: 0.80
+  embedding_model: "all-MiniLM-L6-v2"
+
+intent_router:
+  model: "openai/gpt-oss-120b"
+  temperature: 0.0
+
+multi_agent_sql:
+  planner_model:   "openai/gpt-oss-120b"
+  coder_model:     "openai/gpt-oss-120b"
+  validator_model: "openai/gpt-oss-20b"
+  temperature: 0.0
+  max_retries: 2
+
+storyteller:
+  model: "openai/gpt-oss-120b"
+  temperature: 0.3
+  max_sentences: 2
+
+logging:
+  lineage_log_path: "./data/lineage_logs.jsonl"

@@ -1,0 +1,352 @@
+[
+  {
+    "id": "q01",
+    "question": "How many customers are there?",
+    "gold_sql": "SELECT COUNT(*) AS customer_count FROM customers",
+    "tables": ["customers"],
+    "columns": ["customers.customer_id"]
+  },
+  {
+    "id": "q02",
+    "question": "How many customers are in North America?",
+    "gold_sql": "SELECT COUNT(*) AS customer_count FROM customers WHERE region = 'North America'",
+    "tables": ["customers"],
+    "columns": ["customers.region"]
+  },
+  {
+    "id": "q03",
+    "question": "List the names of customers in Europe.",
+    "gold_sql": "SELECT name FROM customers WHERE region = 'Europe'",
+    "tables": ["customers"],
+    "columns": ["customers.name", "customers.region"]
+  },
+  {
+    "id": "q04",
+    "question": "What is the total value of all orders?",
+    "gold_sql": "SELECT SUM(total_amount) AS total_value FROM orders",
+    "tables": ["orders"],
+    "columns": ["orders.total_amount"]
+  },
+  {
+    "id": "q05",
+    "question": "How many orders are completed?",
+    "gold_sql": "SELECT COUNT(*) AS completed_orders FROM orders WHERE status = 'completed'",
+    "tables": ["orders"],
+    "columns": ["orders.status"]
+  },
+  {
+    "id": "q06",
+    "question": "How many orders were cancelled?",
+    "gold_sql": "SELECT COUNT(*) AS cancelled_orders FROM orders WHERE status = 'cancelled'",
+    "tables": ["orders"],
+    "columns": ["orders.status"]
+  },
+  {
+    "id": "q07",
+    "question": "What is the average order amount?",
+    "gold_sql": "SELECT AVG(total_amount) AS average_amount FROM orders",
+    "tables": ["orders"],
+    "columns": ["orders.total_amount"]
+  },
+  {
+    "id": "q08",
+    "question": "How many orders does each status have?",
+    "gold_sql": "SELECT status, COUNT(*) AS order_count FROM orders GROUP BY status",
+    "tables": ["orders"],
+    "columns": ["orders.status"]
+  },
+  {
+    "id": "q09",
+    "question": "What is the total amount spent by each customer?",
+    "gold_sql": "SELECT c.name, SUM(o.total_amount) AS total_spent FROM customers c JOIN orders o ON c.customer_id = o.customer_id GROUP BY c.name",
+    "tables": ["customers", "orders"],
+    "columns": ["customers.name", "customers.customer_id", "orders.customer_id", "orders.total_amount"]
+  },
+  {
+    "id": "q10",
+    "question": "What is the total order amount by region?",
+    "gold_sql": "SELECT c.region, SUM(o.total_amount) AS revenue FROM customers c JOIN orders o ON c.customer_id = o.customer_id GROUP BY c.region",
+    "tables": ["customers", "orders"],
+    "columns": ["customers.region", "customers.customer_id", "orders.customer_id", "orders.total_amount"]
+  },
+  {
+    "id": "q11",
+    "question": "Which products are in the Electronics category?",
+    "gold_sql": "SELECT name, price FROM products WHERE category = 'Electronics'",
+    "tables": ["products"],
+    "columns": ["products.name", "products.price", "products.category"]
+  },
+  {
+    "id": "q12",
+    "question": "What is the most expensive product?",
+    "gold_sql": "SELECT name, price FROM products ORDER BY price DESC LIMIT 1",
+    "tables": ["products"],
+    "columns": ["products.name", "products.price"]
+  },
+  {
+    "id": "q13",
+    "question": "How many products have fewer than 20 units in stock?",
+    "gold_sql": "SELECT COUNT(*) AS low_stock FROM products WHERE inventory_count < 20",
+    "tables": ["products"],
+    "columns": ["products.inventory_count"]
+  },
+  {
+    "id": "q14",
+    "question": "What is the total inventory across all products?",
+    "gold_sql": "SELECT SUM(inventory_count) AS total_inventory FROM products",
+    "tables": ["products"],
+    "columns": ["products.inventory_count"]
+  },
+  {
+    "id": "q15",
+    "question": "How many orders did Ava North place?",
+    "gold_sql": "SELECT COUNT(*) AS order_count FROM orders o JOIN customers c ON c.customer_id = o.customer_id WHERE c.name = 'Ava North'",
+    "tables": ["customers", "orders"],
+    "columns": ["customers.name", "customers.customer_id", "orders.customer_id"]
+  },
+  {
+    "id": "q16",
+    "question": "What is the earliest order date?",
+    "gold_sql": "SELECT MIN(order_date) AS earliest_order FROM orders",
+    "tables": ["orders"],
+    "columns": ["orders.order_date"]
+  },
+  {
+    "id": "q17",
+    "question": "List product names and prices from cheapest to most expensive.",
+    "gold_sql": "SELECT name, price FROM products ORDER BY price ASC",
+    "tables": ["products"],
+    "columns": ["products.name", "products.price"]
+  },
+  {
+    "id": "q18",
+    "question": "How many pending orders are there?",
+    "gold_sql": "SELECT COUNT(*) AS pending_orders FROM orders WHERE status = 'pending'",
+    "tables": ["orders"],
+    "columns": ["orders.status"]
+  },
+  {
+    "id": "q19",
+    "question": "How many products are there?",
+    "gold_sql": "SELECT COUNT(*) AS product_count FROM products",
+    "tables": ["products"],
+    "columns": ["products.product_id"]
+  },
+  {
+    "id": "q20",
+    "question": "What is the email address of Ben South?",
+    "gold_sql": "SELECT email FROM customers WHERE name = 'Ben South'",
+    "tables": ["customers"],
+    "columns": ["customers.email", "customers.name"]
+  },
+  {
+    "id": "q21",
+    "question": "List the names of customers in North America.",
+    "gold_sql": "SELECT name FROM customers WHERE region = 'North America'",
+    "tables": ["customers"],
+    "columns": ["customers.name", "customers.region"]
+  },
+  {
+    "id": "q22",
+    "question": "What is the cheapest product?",
+    "gold_sql": "SELECT name, price FROM products ORDER BY price ASC LIMIT 1",
+    "tables": ["products"],
+    "columns": ["products.name", "products.price"]
+  },
+  {
+    "id": "q23",
+    "question": "How many products are in the Office category?",
+    "gold_sql": "SELECT COUNT(*) AS office_products FROM products WHERE category = 'Office'",
+    "tables": ["products"],
+    "columns": ["products.category"]
+  },
+  {
+    "id": "q24",
+    "question": "What is the highest order amount?",
+    "gold_sql": "SELECT MAX(total_amount) AS highest_amount FROM orders",
+    "tables": ["orders"],
+    "columns": ["orders.total_amount"]
+  },
+  {
+    "id": "q25",
+    "question": "What is the lowest order amount?",
+    "gold_sql": "SELECT MIN(total_amount) AS lowest_amount FROM orders",
+    "tables": ["orders"],
+    "columns": ["orders.total_amount"]
+  },
+  {
+    "id": "q26",
+    "question": "How many orders have a total amount greater than 50?",
+    "gold_sql": "SELECT COUNT(*) AS large_orders FROM orders WHERE total_amount > 50",
+    "tables": ["orders"],
+    "columns": ["orders.total_amount"]
+  },
+  {
+    "id": "q27",
+    "question": "List each order status and its amount.",
+    "gold_sql": "SELECT status, total_amount FROM orders",
+    "tables": ["orders"],
+    "columns": ["orders.status", "orders.total_amount"]
+  },
+  {
+    "id": "q28",
+    "question": "What is the total amount of completed orders?",
+    "gold_sql": "SELECT SUM(total_amount) AS completed_value FROM orders WHERE status = 'completed'",
+    "tables": ["orders"],
+    "columns": ["orders.total_amount", "orders.status"]
+  },
+  {
+    "id": "q29",
+    "question": "What is the total amount of cancelled orders?",
+    "gold_sql": "SELECT SUM(total_amount) AS cancelled_value FROM orders WHERE status = 'cancelled'",
+    "tables": ["orders"],
+    "columns": ["orders.total_amount", "orders.status"]
+  },
+  {
+    "id": "q30",
+    "question": "How many customers were created in January 2024?",
+    "gold_sql": "SELECT COUNT(*) AS january_customers FROM customers WHERE created_at >= '2024-01-01' AND created_at < '2024-02-01'",
+    "tables": ["customers"],
+    "columns": ["customers.created_at"]
+  },
+  {
+    "id": "q31",
+    "question": "What region is Cia West in?",
+    "gold_sql": "SELECT region FROM customers WHERE name = 'Cia West'",
+    "tables": ["customers"],
+    "columns": ["customers.region", "customers.name"]
+  },
+  {
+    "id": "q32",
+    "question": "List each customer's name and email.",
+    "gold_sql": "SELECT name, email FROM customers",
+    "tables": ["customers"],
+    "columns": ["customers.name", "customers.email"]
+  },
+  {
+    "id": "q33",
+    "question": "How many distinct regions do customers come from?",
+    "gold_sql": "SELECT COUNT(DISTINCT region) AS region_count FROM customers",
+    "tables": ["customers"],
+    "columns": ["customers.region"]
+  },
+  {
+    "id": "q34",
+    "question": "Which products have fewer than 10 units in stock?",
+    "gold_sql": "SELECT name, inventory_count FROM products WHERE inventory_count < 10",
+    "tables": ["products"],
+    "columns": ["products.name", "products.inventory_count"]
+  },
+  {
+    "id": "q35",
+    "question": "What is the average product price?",
+    "gold_sql": "SELECT AVG(price) AS average_price FROM products",
+    "tables": ["products"],
+    "columns": ["products.price"]
+  },
+  {
+    "id": "q36",
+    "question": "What is the total inventory of Electronics products?",
+    "gold_sql": "SELECT SUM(inventory_count) AS electronics_inventory FROM products WHERE category = 'Electronics'",
+    "tables": ["products"],
+    "columns": ["products.inventory_count", "products.category"]
+  },
+  {
+    "id": "q37",
+    "question": "Which customer placed the order on 2024-03-10?",
+    "gold_sql": "SELECT c.name FROM customers c JOIN orders o ON c.customer_id = o.customer_id WHERE o.order_date = '2024-03-10'",
+    "tables": ["customers", "orders"],
+    "columns": ["customers.name", "customers.customer_id", "orders.customer_id", "orders.order_date"]
+  },
+  {
+    "id": "q38",
+    "question": "How many orders did Ben South place?",
+    "gold_sql": "SELECT COUNT(*) AS order_count FROM orders o JOIN customers c ON c.customer_id = o.customer_id WHERE c.name = 'Ben South'",
+    "tables": ["customers", "orders"],
+    "columns": ["customers.name", "customers.customer_id", "orders.customer_id"]
+  },
+  {
+    "id": "q39",
+    "question": "What is the total amount spent by Ava North?",
+    "gold_sql": "SELECT SUM(o.total_amount) AS total_spent FROM orders o JOIN customers c ON c.customer_id = o.customer_id WHERE c.name = 'Ava North'",
+    "tables": ["customers", "orders"],
+    "columns": ["orders.total_amount", "customers.name", "customers.customer_id", "orders.customer_id"]
+  },
+  {
+    "id": "q40",
+    "question": "Which customers have a pending order?",
+    "gold_sql": "SELECT c.name FROM customers c JOIN orders o ON c.customer_id = o.customer_id WHERE o.status = 'pending'",
+    "tables": ["customers", "orders"],
+    "columns": ["customers.name", "customers.customer_id", "orders.customer_id", "orders.status"]
+  },
+  {
+    "id": "q41",
+    "question": "What is the latest order date?",
+    "gold_sql": "SELECT MAX(order_date) AS latest_order FROM orders",
+    "tables": ["orders"],
+    "columns": ["orders.order_date"]
+  },
+  {
+    "id": "q42",
+    "question": "How many orders were placed after 2024-02-01?",
+    "gold_sql": "SELECT COUNT(*) AS later_orders FROM orders WHERE order_date > '2024-02-01'",
+    "tables": ["orders"],
+    "columns": ["orders.order_date"]
+  },
+  {
+    "id": "q43",
+    "question": "Which product has the lowest inventory?",
+    "gold_sql": "SELECT name, inventory_count FROM products ORDER BY inventory_count ASC LIMIT 1",
+    "tables": ["products"],
+    "columns": ["products.name", "products.inventory_count"]
+  },
+  {
+    "id": "q44",
+    "question": "List the distinct product categories.",
+    "gold_sql": "SELECT DISTINCT category FROM products",
+    "tables": ["products"],
+    "columns": ["products.category"]
+  },
+  {
+    "id": "q45",
+    "question": "How many orders does each customer have?",
+    "gold_sql": "SELECT c.name, COUNT(*) AS order_count FROM customers c JOIN orders o ON c.customer_id = o.customer_id GROUP BY c.name",
+    "tables": ["customers", "orders"],
+    "columns": ["customers.name", "customers.customer_id", "orders.customer_id"]
+  },
+  {
+    "id": "q46",
+    "question": "What is the average amount of completed orders?",
+    "gold_sql": "SELECT AVG(total_amount) AS average_completed FROM orders WHERE status = 'completed'",
+    "tables": ["orders"],
+    "columns": ["orders.total_amount", "orders.status"]
+  },
+  {
+    "id": "q47",
+    "question": "What is Ava North's email address?",
+    "gold_sql": "SELECT email FROM customers WHERE name = 'Ava North'",
+    "tables": ["customers"],
+    "columns": ["customers.email", "customers.name"]
+  },
+  {
+    "id": "q48",
+    "question": "List each order id and its status.",
+    "gold_sql": "SELECT order_id, status FROM orders",
+    "tables": ["orders"],
+    "columns": ["orders.order_id", "orders.status"]
+  },
+  {
+    "id": "q49",
+    "question": "How many products cost more than 20?",
+    "gold_sql": "SELECT COUNT(*) AS expensive_products FROM products WHERE price > 20",
+    "tables": ["products"],
+    "columns": ["products.price"]
+  },
+  {
+    "id": "q50",
+    "question": "What is the total inventory of the Office category?",
+    "gold_sql": "SELECT SUM(inventory_count) AS office_inventory FROM products WHERE category = 'Office'",
+    "tables": ["products"],
+    "columns": ["products.inventory_count", "products.category"]
+  }
+]

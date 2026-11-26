@@ -1,0 +1,7 @@
+Incident note SH-104
+
+Shipment SH-104 belongs to Northwind Market. It was picked up in Seattle on 2 March 2026 and booked to Chicago. The freight charge on the bill is 890 dollars and the recorded weight is 420 kilograms.
+
+On 4 March 2026 the Denver sort hub closed for a full day because of snow. SH-104 was already on the dock in Denver, so the cartons sat for two extra days. Jonah Reed reopened the hub on 5 March 2026 and moved the freight onto the Chicago linehaul. The shipment is still marked delayed.
+
+The claims desk has already approved the automatic Priority credit for this shipment. Fifteen percent of 890 dollars is 133.50 dollars. Maya Chen is the account manager for Northwind Market and should tell the customer that the credit will appear on the March invoice. The customer billing contact on file is billing@northwind.example.

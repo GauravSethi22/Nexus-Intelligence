@@ -1,0 +1,6 @@
+customer_id,customer_name,city,plan,account_manager,email,joined_on
+1,Northwind Market,Seattle,Priority,Maya Chen,billing@northwind.example,2023-04-12
+2,Cedar Clinic,Portland,Standard,Omar Hale,ops@cedarclinic.example,2024-01-08
+3,Bright Labs,Austin,Priority,Maya Chen,shipping@brightlabs.example,2023-11-02
+4,Paper and Pine,Denver,Standard,Luis Ortega,hello@paperandpine.example,2024-06-19
+5,Solace Hotels,Miami,Priority,Omar Hale,logistics@solacehotels.example,2022-09-30

@@ -1,0 +1,6 @@
+employee_id,employee_name,role,city,email
+E1,Maya Chen,Account Manager,Seattle,maya.chen@harborline.example
+E2,Omar Hale,Account Manager,Portland,omar.hale@harborline.example
+E3,Luis Ortega,Account Manager,Denver,luis.ortega@harborline.example
+E4,Priya Shah,Claims Lead,Seattle,priya.shah@harborline.example
+E5,Jonah Reed,Hub Supervisor,Denver,jonah.reed@harborline.example

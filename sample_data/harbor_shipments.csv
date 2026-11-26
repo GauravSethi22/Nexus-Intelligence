@@ -1,0 +1,16 @@
+shipment_id,customer_id,origin,destination,status,weight_kg,freight_usd,shipped_on
+SH-101,1,Seattle,Chicago,delivered,120,240.00,2026-02-10
+SH-102,1,Seattle,Boston,delivered,80,180.00,2026-02-18
+SH-103,2,Portland,Denver,delivered,40,95.00,2026-02-20
+SH-104,1,Seattle,Chicago,delayed,420,890.00,2026-03-02
+SH-105,3,Austin,Miami,in_transit,60,210.00,2026-03-08
+SH-106,3,Austin,Seattle,delivered,15,75.00,2026-01-22
+SH-107,4,Denver,Portland,cancelled,200,310.00,2026-03-01
+SH-108,5,Miami,New York,delayed,350,640.00,2026-03-05
+SH-109,5,Miami,Austin,delivered,90,260.00,2026-02-28
+SH-110,2,Portland,Seattle,in_transit,25,70.00,2026-03-11
+SH-111,4,Denver,Chicago,delivered,110,190.00,2026-02-14
+SH-112,1,Seattle,Denver,cancelled,50,120.00,2026-03-06
+SH-113,5,Miami,Chicago,delivered,300,510.00,2026-01-30
+SH-114,3,Austin,Denver,delayed,75,160.00,2026-03-09
+SH-115,2,Portland,Miami,delivered,18,140.00,2026-02-05

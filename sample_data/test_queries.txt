@@ -1,0 +1,52 @@
+Upload every file in this folder in one chat, then press Ingest Files.
+The three CSV files become tables named harbor_customers, harbor_shipments, and harbor_employees.
+The three text files are searchable only in that same chat.
+
+Structured questions. The answer should come from the tables.
+
+1. How many customers are on the Priority plan?
+   Expected: 3. Northwind Market, Bright Labs, and Solace Hotels.
+
+2. How many shipments does Northwind Market have, and what is their total freight in dollars?
+   Expected: 4 shipments, 1430 dollars.
+
+3. Which shipments are delayed, and what is the total freight of those delayed shipments?
+   Expected: SH-104, SH-108, SH-114. Total freight 1690 dollars.
+
+4. How many shipments were cancelled?
+   Expected: 2. SH-107 and SH-112.
+
+5. Who is the account manager for Solace Hotels, and which city is that employee based in?
+   Expected: Omar Hale, Portland.
+
+6. What is the heaviest shipment, and which customer does it belong to?
+   Expected: SH-104, 420 kg, Northwind Market.
+
+Document questions. The answer should come from the uploaded notes, not from a guess.
+
+7. How many business days does Harborline promise for a Priority shipment and for a Standard shipment?
+   Expected: Priority 3 business days, Standard 6 business days.
+
+8. What refund does a customer get if a shipment is cancelled before pickup?
+   Expected: a full refund of the freight charge.
+
+9. Who must approve a claim above 500 dollars?
+   Expected: Priya Shah, the Claims Lead.
+
+10. Why was shipment SH-104 delayed, and how many extra days did the freight sit?
+    Expected: the Denver hub closed for snow on 4 March 2026, and the cartons sat for two extra days.
+
+Questions that need both the tables and the documents.
+
+11. Which delayed shipments belong to Priority customers, and what automatic credit does the policy give a late Priority shipment?
+    Expected from the tables: SH-104, SH-108, and SH-114, because Northwind Market, Solace Hotels, and Bright Labs are all Priority.
+    Expected from the policy: 15 percent of that shipment's freight, once it is more than 2 days past the 3-business-day promise.
+
+12. Northwind Market's shipment SH-104 is delayed. What credit did the incident note already approve, and who should tell the customer?
+    Expected: 133.50 dollars, which is 15 percent of the 890 dollar freight charge. Maya Chen should tell the customer. The tables confirm the freight is 890 and the manager is Maya Chen.
+
+13. How many cancelled shipments are in the warehouse, and what does the claims handbook say about a cancellation before pickup?
+    Expected: 2 cancelled shipments. The handbook says a cancellation before pickup gets a full freight refund.
+
+14. Which employee signs dangerous-goods forms for freight that starts in Denver, and how many Harborline employees are based in Denver?
+    Expected: Jonah Reed signs the forms. Two employees are based in Denver: Luis Ortega and Jonah Reed.

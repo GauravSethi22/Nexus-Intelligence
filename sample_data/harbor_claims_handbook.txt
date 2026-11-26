@@ -1,0 +1,9 @@
+Harborline claims handbook
+
+Damage claims must be filed within 14 days of the delivery date. The claimant sends photos and the shipment id to claims@harborline.example. Priya Shah, the Claims Lead in Seattle, owns the claims queue.
+
+If a shipment is cancelled before pickup, the customer receives a full refund of the freight charge. A cancellation after the truck has left the origin dock is not eligible for a full refund. Those cases are reviewed as damage or delay claims.
+
+Any single claim above 500 dollars needs written approval from Priya Shah before the credit is paid. Account managers may explain a claim to the customer, but they cannot approve a payment over 500 dollars.
+
+Customer email addresses are internal. Employees must not forward a customer email address outside Harborline.
